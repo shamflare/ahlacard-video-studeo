@@ -1,15 +1,16 @@
 {
   "fps": 30,
-  "total": 45.0,
+  "total": 35.0,
   "voiceOffset": 0.3,
-  "voiceLines": [[0.00, 3.59], [4.13, 9.33], [9.65, 14.17], [14.48, 16.56], [16.79, 26.50], [26.60, 27.82], [28.09, 34.30], [34.40, 38.85], [38.92, 43.15]],
+  "voice": "voiceover/transfer/mohammad.wav",
+  "voiceLines": [[0.00, 3.30], [3.70, 6.80], [7.25, 10.23], [10.59, 12.48], [12.84, 20.87], [21.23, 22.42], [22.84, 27.25], [27.54, 29.72], [30.19, 32.65]],
   "scenes": {
-    "hook": [0, 4.43], "open": [4.43, 9.95], "sender": [9.95, 14.78], "amount": [14.78, 17.09],
-    "type": [17.09, 26.9], "send": [26.9, 28.39], "verify": [28.39, 34.7], "reply": [34.7, 39.22], "cta": [39.22, 45.0]
+    "hook": [0, 4.0], "open": [4.0, 7.55], "sender": [7.55, 10.89], "amount": [10.89, 13.14],
+    "type": [13.14, 21.53], "send": [21.53, 23.14], "verify": [23.14, 27.84], "reply": [27.84, 30.49], "cta": [30.49, 35.0]
   },
   "events": {
-    "copyTap": 10.9, "copied": 11.2, "amountChip": 15.6, "groupFocus": 18.2,
-    "pasteMenu": 20.35, "name": 20.88, "space1": 21.74, "amount": 23.11, "space2": 24.55, "pin": 25.28,
-    "sendTap": 27.15, "verified": 31.13, "walletUp": 31.5, "replyIn": 34.9, "tagline": 41.24
+    "copyTap": 8.5, "copied": 8.8, "amountChip": 11.69, "groupFocus": 14.0,
+    "pasteMenu": 14.6, "name": 15.11, "space1": 16.01, "amount": 17.21, "space2": 18.33, "pin": 19.53,
+    "sendTap": 21.78, "verified": 25.08, "walletUp": 25.45, "replyIn": 28.04, "tagline": 31.61
   }
 }
