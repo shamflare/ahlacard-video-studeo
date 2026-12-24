@@ -9,14 +9,27 @@ import mouthData from './mouth-mona.json';
  * Acts per scene: pops in & waves (hook), points at the content (features),
  * jumps on each value-prop slam, points up at the CTA and winks at the end.
  */
-const SLAMS = [720, 750, 780];
+export type MascotActs = {
+  waveUntil: number; // frames: waving in the intro
+  celebrate: [number, number]; // arms up between these frames
+  slams: number[]; // jump on these frames
+  ctaFrom: number; // look & point up from this frame
+  winkAt: number; // wink starts here
+};
+export type MouthData = {open: number[]; wide: number[]};
+const V2_ACTS: MascotActs = {waveUntil: 105, celebrate: [712, 810], slams: [720, 750, 780], ctaFrom: 810, winkAt: 872};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-export const Mascot: React.FC<{size?: number}> = ({size = 330}) => {
+export const Mascot: React.FC<{size?: number; mouth?: MouthData; acts?: MascotActs}> = ({
+  size = 330,
+  mouth = mouthData,
+  acts = V2_ACTS,
+}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const open = mouthData.open[Math.min(f, mouthData.open.length - 1)] ?? 0;
-  const wide = mouthData.wide[Math.min(f, mouthData.wide.length - 1)] ?? 0;
+  const open = mouth.open[Math.min(f, mouth.open.length - 1)] ?? 0;
+  const wide = mouth.wide[Math.min(f, mouth.wide.length - 1)] ?? 0;
+  const SLAMS = acts.slams;
 
   // entrance pop
   const pop = spring({frame: f - 6, fps, config: {damping: 9, mass: 0.8}});
@@ -34,25 +47,25 @@ export const Mascot: React.FC<{size?: number}> = ({size = 330}) => {
   const y = (1 - pop) * 520 - jump * 90 + idle - talkBob;
   const sx = 1 + squash * 0.08 - jump * 0.04;
   const sy = 1 - squash * 0.08 + jump * 0.06;
-  const tilt = Math.sin(f / 23) * 3 + (f > 810 ? -4 : 0);
+  const tilt = Math.sin(f / 23) * 3 + (f > acts.ctaFrom ? -4 : 0);
 
   // blink every ~3 s (deterministic), plus a wink at the end
   const bt = f % 95;
   const blink = bt < 4 ? [1, 0.15, 0.15, 1][bt] : 1;
-  const wink = interpolate(f, [872, 876, 886, 890], [1, 0.12, 0.12, 1], clamp);
+  const wink = interpolate(f, [acts.winkAt, acts.winkAt + 4, acts.winkAt + 14, acts.winkAt + 18], [1, 0.12, 0.12, 1], clamp);
 
   // gaze toward the content (up-right), toward the button at the CTA
-  const gx = f > 810 ? 0.6 : 0.75;
-  const gy = f > 810 ? -0.75 : -0.35;
+  const gx = f > acts.ctaFrom ? 0.6 : 0.75;
+  const gy = f > acts.ctaFrom ? -0.75 : -0.35;
 
   // right arm (toward the content): wave -> point -> celebrate -> point up
   let armR: number;
-  if (f < 105) armR = -95 + Math.sin(f / 3.2) * 28; // waving
-  else if (f < 712) armR = -32 + Math.sin(f / 14) * 6; // pointing at features
-  else if (f < 810) armR = -60 + jump * -25; // celebrating (up-right)
+  if (f < acts.waveUntil) armR = -95 + Math.sin(f / 3.2) * 28; // waving
+  else if (f < acts.celebrate[0]) armR = -32 + Math.sin(f / 14) * 6; // pointing at features
+  else if (f < acts.celebrate[1]) armR = -60 + jump * -25; // celebrating (up-right)
   else armR = -62 + Math.sin(f / 10) * 4; // pointing up at the CTA
-  const armL = f >= 712 && f < 810 ? -120 - jump * -25 : 125 + Math.sin(f / 11) * 5; // up-left when celebrating, else hanging
-  const brow = jump * 9 + (f < 105 ? 4 : 0) + open * 3;
+  const armL = f >= acts.celebrate[0] && f < acts.celebrate[1] ? -120 - jump * -25 : 125 + Math.sin(f / 11) * 5; // up-left when celebrating, else hanging
+  const brow = jump * 9 + (f < acts.waveUntil ? 4 : 0) + open * 3;
 
   const mouthRx = 16 + wide * 14 + open * 6;
   const mouthRy = 3 + open * 22;

@@ -6,7 +6,7 @@ import numpy as np
 w = wave.open(sys.argv[1]); sr = w.getframerate()
 x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 if w.getnchannels() > 1: x = x.reshape(-1, w.getnchannels()).mean(1)
-FPS, N = 30, 900; hop = sr // FPS
+FPS = 30; hop = sr // FPS; N = int(len(x) / hop)
 db, cen = [], []
 for i in range(N):
     s = x[i * hop:(i + 1) * hop]

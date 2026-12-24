@@ -2,6 +2,8 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {AhlaCardAd} from './AhlaCardAd';
 import {AhlaCardAdV2} from './v2/AhlaCardAdV2';
+import {TOTAL as V3_TOTAL} from './v3/helpers';
+import {TransferAd} from './v3/TransferAd';
 import {DURATION, FPS, HEIGHT, WIDTH} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -26,5 +28,6 @@ export const RemotionRoot: React.FC = () => (
       width={WIDTH}
       height={HEIGHT}
     />
+    <Composition id="AhlaCardTransfer" component={TransferAd} durationInFrames={V3_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );

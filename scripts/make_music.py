@@ -1,7 +1,7 @@
 """Original synthesized soundtrack for the AhlaCard 30s ad (royalty-free, made from scratch).
 120 BPM, minor cinematic-electronic. Impacts + whooshes land on scene cuts."""
 import numpy as np, wave, sys
-SR = 48000; DUR = 30.0; N = int(SR * DUR); BPM = 120; BEAT = 60 / BPM
+SR = 48000; BPM = 120; BEAT = 60 / BPM
 PROFILES = {
     # v1: original concept ad
     "v1": dict(cuts=[4.0, 9.0, 15.0, 21.0, 26.0], intro=4.0, half=(21.0, 26.0), outro=26.0,
@@ -10,7 +10,16 @@ PROFILES = {
     "v2": dict(cuts=[3.5, 9.0, 14.0, 19.0, 24.0, 27.0], intro=3.5, half=(24.0, 27.0), outro=27.0,
                arp=(9.0, 19.0), riser2=(19.5, 4.5), shimmer=27.0, big=24.0, extra=[25.0, 26.0]),
 }
+import json as _json
+_tl = _json.load(open("src/v3/timeline.json"))
+_sc = _tl["scenes"]
+# v3: auto top-up tutorial — calmer, cuts from the voice-driven timeline
+PROFILES["v3"] = dict(dur=_tl["total"], cuts=[_sc[k][0] for k in ["open", "sender", "amount", "type", "send", "verify", "reply", "cta"]],
+                      intro=4.0, half=(_sc["verify"][0], _sc["reply"][0]), outro=_sc["cta"][0],
+                      arp=(_sc["type"][0], _sc["send"][1]), riser2=(_sc["reply"][0] - 4.0, 4.0), shimmer=_sc["cta"][0],
+                      big=_sc["reply"][0], extra=[])
 P = PROFILES[sys.argv[2] if len(sys.argv) > 2 else "v1"]
+DUR = P.get("dur", 30.0); N = int(SR * DUR)
 CUTS = P["cuts"]
 rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)

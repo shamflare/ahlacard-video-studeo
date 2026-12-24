@@ -1,0 +1,53 @@
+{
+ "lines": [
+  {
+   "line": 1,
+   "start": 0.0,
+   "end": 3.48
+  },
+  {
+   "line": 2,
+   "start": 4.12,
+   "end": 9.37
+  },
+  {
+   "line": 3,
+   "start": 9.61,
+   "end": 14.24
+  },
+  {
+   "line": 4,
+   "start": 14.41,
+   "end": 16.42
+  },
+  {
+   "line": 5,
+   "start": 16.75,
+   "end": 26.38
+  },
+  {
+   "line": 6,
+   "start": 26.55,
+   "end": 27.82
+  },
+  {
+   "line": 7,
+   "start": 28.05,
+   "end": 33.87
+  },
+  {
+   "line": 8,
+   "start": 34.09,
+   "end": 38.55
+  },
+  {
+   "line": 9,
+   "start": 38.71,
+   "end": 42.96
+  }
+ ],
+ "rec_len": 43.15,
+ "match_start": 0.0,
+ "match_end": 43.15,
+ "avg_cost": 0.733
+}

@@ -1,3 +1,7 @@
 node_modules/
 out/*.mp4.part
 .remotion/
+
+# unblurred receipt (personal data) — never commit
+public/transfer/raw/
+public/transfer/receipt-sharp.png
