@@ -1,0 +1,11 @@
+{
+  "total": 37.5,
+  "acts": {"hook": 0, "qty": 4.3, "num": 16.3, "bills": 26.8, "end": 32.2},
+  "ev": {
+    "bubble": 0.15, "p1009": 1.5, "p1500": 2.0, "none": 2.5,
+    "scroll": 5.2, "tapBigo": 7.25, "tapBuy": 8.75, "sheet": 8.9, "type": 9.75, "total": 11.0, "profit": 12.0, "any": 13.5, "anyStep": 0.5,
+    "numType": 17.75, "tapDetect": 20.0, "detected": 20.25, "tapOffers": 21.75, "offers": 22.0, "offScroll": 24.5,
+    "billStep": 0.75, "billFrom": 27.75,
+    "r1": 32.75, "r2": 33.25, "r3": 33.75, "logo": 34.5
+  }
+}

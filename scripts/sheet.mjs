@@ -1,0 +1,7 @@
+// contact sheet of a composition: node scripts/sheet.mjs <comp> <out.jpg> <sec,sec,...> [scale]
+import {bundle} from '@remotion/bundler'; import {renderStill, selectComposition, openBrowser} from '@remotion/renderer'; import {execFileSync} from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
+const [, , comp, out, secs, scale = '0.3'] = process.argv; const exe = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')}); const c = await selectComposition({serveUrl, id: comp, browserExecutable: exe});
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet')); const list = secs.split(',').map(Number); let n = 0;
+await Promise.all([0, 1, 2, 3].map(async (w) => { const b = await openBrowser('chrome', {browserExecutable: exe}); for (let i = w; i < list.length; i += 4) await renderStill({serveUrl, composition: c, frame: Math.min(c.durationInFrames - 1, Math.round(list[i] * c.fps)), output: `${dir}/${String(i).padStart(3, '0')}.jpeg`, imageFormat: 'jpeg', scale: Number(scale), puppeteerInstance: b, logLevel: 'error'}); await b.close({silent: true}); }));
+const cols = Math.min(list.length, 8); execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', `${dir}/%03d.jpeg`, '-vf', `tile=${cols}x${Math.ceil(list.length / cols)}:padding=6`, '-frames:v', '1', out]); fs.rmSync(dir, {recursive: true}); console.log('ok');

@@ -25,8 +25,9 @@ export const Mascot: React.FC<{size?: number; mouth?: MouthData; acts?: MascotAc
   mouth = mouthData,
   acts = V2_ACTS,
 }) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps: realFps} = useVideoConfig();
+  const fps = 30; // acted in 30 fps frames; keeps the same speed when rendered at 60
+  const f = Math.floor(useCurrentFrame() * (fps / realFps));
   const open = mouth.open[Math.min(f, mouth.open.length - 1)] ?? 0;
   const wide = mouth.wide[Math.min(f, mouth.wide.length - 1)] ?? 0;
   const SLAMS = acts.slams;

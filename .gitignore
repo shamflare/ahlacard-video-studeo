@@ -5,3 +5,7 @@ out/*.mp4.part
 # unblurred receipt (personal data) — never commit
 public/transfer/raw/
 public/transfer/receipt-sharp.png
+
+# site login session / private answers
+state.json
+offers.json
