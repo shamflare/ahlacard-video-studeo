@@ -30,6 +30,6 @@ export const RemotionRoot: React.FC = () => (
       height={HEIGHT}
     />
     <Composition id="AhlaCardTransfer" component={TransferAd} durationInFrames={V3_TOTAL} fps={FPS} width={WIDTH} height={HEIGHT} />
-    <Composition id="AhlaCardShowcase" component={ShowcaseAd} durationInFrames={Math.round(SHOWCASE_SECONDS * 60)} fps={60} width={WIDTH} height={HEIGHT} defaultProps={{audio: 'audio/showcase-music.wav' as string | undefined}} />
+    <Composition id="AhlaCardShowcase" component={ShowcaseAd} durationInFrames={Math.round(SHOWCASE_SECONDS * 60)} fps={60} width={WIDTH} height={HEIGHT} defaultProps={{audio: 'audio/showcase-mix.wav' as string | undefined}} />
   </>
 );

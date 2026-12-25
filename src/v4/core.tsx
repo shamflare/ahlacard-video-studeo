@@ -32,7 +32,7 @@ export const Line: React.FC<{text: string; size: number; at: number; until?: num
   return (
     <div style={{direction: 'rtl', display: 'flex', justifyContent: 'center', gap: size * 0.26, fontFamily: FONT, fontWeight: weight, fontSize: size, lineHeight: 1.5, color, whiteSpace: 'nowrap', letterSpacing: 0, ...style}}>
       {text.split(' ').map((w, i) => {
-        const p = pr(t, at + i * stagger, fast ? 0.36 : 0.7);
+        const p = pr(t, at + i * stagger, fast ? 0.45 : 0.85);
         const q = pr(t, until + i * 0.02, fast ? 0.16 : 0.32, Easing.in(Easing.quad));
         return (
           <span key={i} style={{display: 'inline-block', overflow: 'hidden', padding: '0.14em 0.08em 0.34em', margin: '-0.14em -0.08em -0.34em'}}>
@@ -112,7 +112,7 @@ export const Spot: React.FC<{r: [number, number, number, number]; p: number; col
   <div style={{position: 'absolute', left: r[0], top: r[1], width: r[2], height: r[3], borderRadius: 13, border: `3px solid ${color}`, boxShadow: `0 0 0 1200px rgba(8,10,14,${dim * p}), 0 0 24px ${color}`, opacity: Math.min(1, p * 1.5), transform: `scale(${1.12 - 0.12 * p})`}} />
 ));
 /** colour field that opens as a circle from a point — the transition between acts */
-export const Iris: React.FC<{at: number; color: string; x?: number; y?: number; d?: number; children?: React.ReactNode}> = ({at, color, x = 540, y = 1180, d = 0.75, children}) => {
+export const Iris: React.FC<{at: number; color: string; x?: number; y?: number; d?: number; children?: React.ReactNode}> = ({at, color, x = 540, y = 1180, d = 0.95, children}) => {
   const t = useT();
   if (t < at) return null;
   const p = pr(t, at, d, io);

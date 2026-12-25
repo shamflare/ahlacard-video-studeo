@@ -16,7 +16,7 @@ for ln in json.load(open(script)):
     a = np.concatenate([c.audio_float_array for c in chunks])
     a = librosa.resample(a, orig_sr=chunks[0].sample_rate, target_sr=SR)
     a, _ = librosa.effects.trim(a, top_db=35)
-    s = sum(len(r) for r in ref); ref.append(a); ref.append(np.zeros(int(0.3 * SR), np.float32))
+    s = sum(len(r) for r in ref); ref.append(a); ref.append(np.zeros(int(float(os.environ.get("GAP", "0.3")) * SR), np.float32))
     bounds.append((s, s + len(a)))
 ref = np.concatenate(ref)
 y, _ = librosa.load(rec, sr=SR)

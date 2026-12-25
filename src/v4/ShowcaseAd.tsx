@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, random, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Mascot} from '../v2/Mascot';
+import mouth from './mouth.json';
 import {A, app, C, camAt, FONT, Full, io, Iris, K, lerp, Line, out, PH, Phone, pr, PW, Scroll, sp, Spot, Tap, TOTAL_S, useT, V} from './core';
 
 const at = (top: number): React.CSSProperties => ({position: 'absolute', left: 0, right: 0, top});
@@ -29,10 +30,10 @@ const Hook: React.FC = () => {
   const b = sp(t, V.bubble, 9, 13), up = pr(t, V.p1009 - 0.25, 0.6, io);
   return (
     <AbsoluteFill style={{background: C.paper}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: lerp(690, 330, up), display: 'flex', justifyContent: 'center', transform: `scale(${b * lerp(1, 0.86, up)})`, transformOrigin: '50% 100%'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: lerp(690, 330, up), display: 'flex', justifyContent: 'center', transform: `scale(${b * lerp(1 + Math.min(t, 4) * 0.022, 0.86, up)})`, transformOrigin: '50% 100%'}}>
         <div style={{position: 'relative', background: C.green, color: '#fff', borderRadius: 70, borderBottomRightRadius: 14, padding: '34px 70px 54px', fontFamily: FONT, direction: 'rtl', textAlign: 'right', boxShadow: '0 40px 90px rgba(18,161,80,0.35)'}}>
           <div style={{fontSize: 44, fontWeight: 600, opacity: 0.85}}>زبونك</div>
-          <div style={{fontSize: 104, fontWeight: 800, lineHeight: 1.3, whiteSpace: 'nowrap'}}>بدي <span style={{fontWeight: 900, fontSize: 176}}>1375</span></div>
+          <div style={{fontSize: 104, fontWeight: 800, lineHeight: 1.3, whiteSpace: 'nowrap'}}>بدي <span style={{fontWeight: 900, fontSize: 176, display: 'inline-block', transform: `scale(${1 + 0.13 * Math.exp(-Math.pow((t - 2.1) / 0.55, 2))})`, transformOrigin: '50% 70%'}}>1375</span></div>
           <div style={{fontSize: 60, fontWeight: 700, opacity: 0.95}}>على بيغو لايف</div>
         </div>
       </div>
@@ -49,18 +50,18 @@ const ANY = [['333', '333'], ['7890', '7,890'], ['12345', '12,345'], ['500000', 
 const ANY_STEP = V.anyStep;
 const Qty: React.FC = () => {
   const t = useT();
-  const scroll = lerp(0, 640, pr(t, V.scroll, 1.55, io));
+  const scroll = lerp(0, 640, pr(t, V.scroll, V.scrollDur, io));
   const inBigo = pr(t, V.tapBigo + 0.12, 0.42), sheet = pr(t, V.sheet, 0.55);
-  const typed = Math.floor((t - V.type) / 0.24), anyI = Math.floor((t - V.any) / ANY_STEP);
+  const typed = Math.floor((t - V.type) / V.typeStep), anyI = Math.floor((t - V.any) / ANY_STEP);
   const qty = anyI >= 0 ? `qty-${ANY[Math.min(anyI, 3)][0]}` : typed >= 0 ? `qty-${TYPED[Math.min(typed, 3)]}` : t > V.type - 0.2 ? 'qty-empty' : 'qty-50';
   const cam = camAt(t, [
     {t: 0, x: 206, y: 446, ty: 1950, s: 0.9, rx: 24, ry: -30, rz: 8},
-    {t: A.qty + 0.05, x: 206, y: 446, ty: 1210, s: 1, rx: 5, ry: -13, rz: 1.5, d: 1.1},
-    {t: V.tapBigo - 0.75, x: 250, y: 505, ty: 1190, s: 1.22, ry: 9, rx: 2, d: 0.8},
-    {t: V.tapBigo + 0.2, x: 206, y: 400, ty: 1160, s: 1.08, ry: 12, rx: 3, rz: -1, d: 0.7},
-    {t: V.type - 0.65, x: 206, y: 452, ty: 1120, s: 1.9, ry: -4, rx: 3, d: 0.8},
-    {t: V.profit - 0.45, x: 206, y: 700, ty: 1200, s: 1.9, ry: 5, rx: -2, d: 0.65},
-    {t: V.any - 0.35, x: 206, y: 446, ty: 1270, s: 1.02, ry: -14, rx: 5, rz: 2, d: 0.7},
+    {t: A.qty + 0.05, x: 206, y: 446, ty: 1210, s: 1, rx: 5, ry: -13, rz: 1.5, d: 1.5},
+    {t: V.tapBigo - 1.1, x: 250, y: 505, ty: 1190, s: 1.22, ry: 9, rx: 2, d: 1.0},
+    {t: V.tapBigo + 0.2, x: 206, y: 400, ty: 1160, s: 1.08, ry: 12, rx: 3, rz: -1, d: 1.0},
+    {t: V.type - 0.95, x: 206, y: 452, ty: 1120, s: 1.9, ry: -4, rx: 3, d: 1.1},
+    {t: V.profit - 0.6, x: 206, y: 700, ty: 1200, s: 1.9, ry: 5, rx: -2, d: 0.9},
+    {t: V.any - 0.6, x: 206, y: 446, ty: 1270, s: 1.02, ry: -14, rx: 5, rz: 2, d: 1.0},
     {t: A.num - 0.5, x: 206, y: 446, ty: 1270, s: 1.08, ry: 6, rx: 2, rz: -1, d: 0.9},
   ]);
   return (
@@ -69,11 +70,11 @@ const Qty: React.FC = () => {
         <Line text="أكثر من 140 قسمًا" size={104} at={A.qty + 0.35} until={V.tapBigo - 0.75} />
       </div>
       <div style={at(322)}><Line text="ألعاب وتطبيقات" size={60} weight={600} at={A.qty + 0.6} until={V.tapBigo - 0.8} /></div>
-      <div style={at(190)}><Line text="البيع بالكمية" size={122} at={V.tapBigo + 0.65} until={V.type - 0.75} /></div>
+      <div style={at(190)}><Line text="البيع بالكمية" size={122} at={V.tapBigo + 0.65} until={V.tapBuy + 0.1} /></div>
       {anyI >= 0 ? (
         <div style={{...at(118), height: 330, overflow: 'hidden', textAlign: 'center', fontFamily: FONT, fontWeight: 900, color: C.ink, fontVariantNumeric: 'tabular-nums'}}>
           {ANY.map(([, l], i) => {
-            const a = V.any + i * ANY_STEP, p = pr(t, a, 0.34), q = i < 3 ? pr(t, a + ANY_STEP, 0.3) : 0;
+            const a = V.any + i * ANY_STEP, p = pr(t, a, 0.42), q = i < 3 ? pr(t, a + ANY_STEP, 0.36) : 0;
             return p > 0 && q < 1 ? <div key={l} style={{position: 'absolute', left: 0, right: 0, fontSize: l.length > 6 ? 232 : 262, lineHeight: '320px', transform: `translateY(${(1 - p) * 330 - q * 330}px)`}}>{l}</div> : null;
           })}
         </div>
@@ -134,17 +135,17 @@ const OfferCard: React.FC<{i: number}> = ({i}) => {
 };
 const Num: React.FC = () => {
   const t = useT();
-  const digits = Math.max(0, Math.min(10, Math.floor((t - V.numType) / 0.185) + 1));
+  const digits = Math.max(0, Math.min(10, Math.floor((t - V.numType) / V.numStep) + 1));
   const det = t >= V.detected, off = t >= V.offers;
-  const scroll = lerp(0, 1180, pr(t, V.offScroll, 1.9, io));
+  const scroll = lerp(0, 1180, pr(t, V.offScroll, V.offScrollDur, io));
   const flash = det ? 1 - pr(t, V.detected, 0.5) : 0, logo = sp(t, V.detected, 7, 11) * (1 - pr(t, V.tapOffers - 0.55, 0.35));
   const cam = camAt(t, [
     {t: 0, x: 206, y: 446, ty: 2050, s: 0.95, rx: 20, ry: 34, rz: -9},
-    {t: A.num + 0.25, x: 206, y: 446, ty: 1250, s: 1, rx: 4, ry: 14, rz: -1.5, d: 1.0},
-    {t: V.numType - 0.55, x: 206, y: 262, ty: 1010, s: 1.68, rx: 5, ry: -7, d: 0.8},
-    {t: V.detected + 0.1, x: 206, y: 300, ty: 1130, s: 1.5, rx: 3, ry: 8, d: 0.6},
+    {t: A.num + 0.25, x: 206, y: 446, ty: 1250, s: 1, rx: 4, ry: 14, rz: -1.5, d: 1.4},
+    {t: V.numType - 0.9, x: 206, y: 262, ty: 1010, s: 1.68, rx: 5, ry: -7, d: 1.1},
+    {t: V.detected + 0.1, x: 206, y: 300, ty: 1130, s: 1.5, rx: 3, ry: 8, d: 0.9},
     {t: V.offers - 0.05, x: 206, y: 446, ty: 1250, s: 1, d: 0.5},
-    {t: A.bills - 0.9, x: 206, y: 446, ty: 1250, s: 1.06, ry: -10, rx: 4, d: 1.0},
+    {t: V.offScroll - 0.1, x: 206, y: 446, ty: 1250, s: 1.12, ry: -9, rx: 4, d: 2.4},
   ]);
   // whip on the time cut (waiting is cut out, as in any edit)
   const whip = Math.max(0, 1 - Math.abs(t - V.offers) / 0.14);
@@ -189,12 +190,12 @@ const Bills: React.FC = () => {
   const at0 = V.billFrom, st = V.billStep, idx = Math.max(0, Math.min(5, Math.floor((t - at0) / st)));
   const cam = camAt(t, [
     {t: 0, x: 206, y: 446, ty: 2000, s: 0.95, rx: 20, ry: -30, rz: 6},
-    {t: A.bills + 0.15, x: 206, y: 446, ty: 1240, s: 1.04, rx: 4, ry: -10, d: 0.9},
-    ...BILLS.map((_, i) => ({t: at0 + i * st, x: 206, y: 430, ty: 1240, s: 1.06, rx: 4, ry: i % 2 ? 11 : -11, rz: i % 2 ? 1.2 : -1.2, d: 0.5})),
+    {t: A.bills + 0.15, x: 206, y: 446, ty: 1240, s: 1.04, rx: 4, ry: -10, d: 1.4},
+    ...BILLS.map((_, i) => ({t: at0 + i * st, x: 206, y: 430, ty: 1240, s: 1.06, rx: 4, ry: i % 2 ? 11 : -11, rz: i % 2 ? 1.2 : -1.2, d: 0.75})),
   ]);
   return (
     <>
-      {BILLS.map((b, i) => (i > 0 && i >= idx - 1 && i <= idx ? <Iris key={b.k} at={at0 + i * st} color={b.c} d={0.45} x={540 + (b.x - 206) * K} y={860} /> : null))}
+      {BILLS.map((b, i) => (i > 0 && i >= idx - 1 && i <= idx ? <Iris key={b.k} at={at0 + i * st} color={b.c} d={0.6} x={540 + (b.x - 206) * K} y={860} /> : null))}
       <div style={at(200)}><Line text="وفواتير زبائنك أيضًا" size={92} at={A.bills + 0.25} until={at0 - 0.32} /></div>
       {BILLS.map((b, i) => {
         const a = at0 + i * st, end = i < 5 ? a + st - 0.17 : 99;
@@ -223,6 +224,8 @@ const RECAP = [
   {t: 'عروض كل رقم', c: C.blue, f: '#fff', a: V.r2},
   {t: 'الفواتير في مكان واحد', c: C.green, f: '#fff', a: V.r3},
 ];
+const M0 = Math.round((V.logo + 0.3) * 30);
+const MOUTH = {open: mouth.open.slice(M0), wide: mouth.wide.slice(M0)};
 const End: React.FC = () => {
   const t = useT();
   const {fps} = useVideoConfig();
@@ -254,7 +257,7 @@ const End: React.FC = () => {
           </div>
           <Sequence from={Math.round((V.logo + 0.3) * fps)} layout="none">
             <div style={{position: 'absolute', left: 372, top: 1385}}>
-              <Mascot size={330} mouth={{open: [0], wide: [0]}} acts={{waveUntil: 999, celebrate: [9999, 9999], slams: [], ctaFrom: 9999, winkAt: 48}} />
+              <Mascot size={330} mouth={MOUTH} acts={{waveUntil: 999, celebrate: [9999, 9999], slams: [], ctaFrom: 9999, winkAt: 62}} />
             </div>
           </Sequence>
         </>
