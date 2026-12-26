@@ -1,52 +1,10 @@
 {
- "total": 63.6,
- "acts": {
-  "hook": 0,
-  "tab": 6.3,
-  "q1": 11.4,
-  "a1": 17.3,
-  "q2": 27.0,
-  "a2": 32.9,
-  "score": 53.3,
-  "end": 58.7,
-  "save": 46.1
- },
- "ev": {
-  "title": 0.3,
-  "panels": 2.1,
-  "ask": 3.6,
-  "tabTap": 9.0,
-  "q1Dig": 12.0,
-  "c1": 13.8,
-  "a1Dig": [
-   18.0,
-   18.6,
-   19.8
-  ],
-  "a1Rest": 21.0,
-  "p1": 22.8,
-  "s1": 23.4,
-  "q2Dig": 27.6,
-  "c2": 29.4,
-  "a2Dig": [
-   33.6,
-   34.2,
-   35.4
-  ],
-  "a2Rest": 36.3,
-  "p2": 37.8,
-  "s2": 38.7,
-  "count": 1.2,
-  "restStep": 0.18,
-  "tapCard": 41.7,
-  "sheet": 41.85,
-  "number": 42.6,
-  "profit": 44.4,
-  "s0": 54.6,
-  "comment": 56.4,
-  "logo": 59.4,
-  "red": 47.4,
-  "yellow": 49.2,
-  "chip": 0.45
- }
+  "total": 45.6,
+  "acts": {"hook": 0, "tab": 7.05, "sy": 11.85, "mt": 23.25, "steps": 32.85, "end": 38.85},
+  "ev": {
+    "new": 0.3, "title": 1.8, "drop": 3.6, "tabTap": 9.6,
+    "syType": 13.2, "syPacks": 15.9, "syScroll": 16.2, "syCard": 19.8, "sySheet": 19.95, "syOk": 22.8,
+    "mtType": 24.3, "mtPacks": 26.7, "mtScroll": 27.0, "mtCard": 29.7, "mtSheet": 29.85, "mtOk": 32.4,
+    "typeStep": 0.2, "st": [34.2, 35.4, 36.6], "logo": 39.6, "both": 40.2, "url": 41.4
+  }
 }
