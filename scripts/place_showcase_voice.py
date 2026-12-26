@@ -1,12 +1,12 @@
 """Cut the two recordings into phrases and place them on src/v4/timeline.json ("voice").
-"dip:T" = the quietest point within 0.16 s of T. Usage: python place_showcase_voice.py <voice.wav> <mouth.json>"""
+"dip:T" = the quietest point within 0.16 s of T. Usage: python place_showcase_voice.py <voice.wav> <mouth.json> [timeline.json part1.mp3 part2.mp3 …]"""
 import json, subprocess, sys, tempfile, os
 import numpy as np
 from scipy.io import wavfile
-SR = 48000; tl = json.load(open("src/v4/timeline.json")); tmp = tempfile.mkdtemp(); parts = {}
+SR = 48000; TL = sys.argv[3] if len(sys.argv) > 3 else "src/v4/timeline.json"; SRC = sys.argv[4:] or ["voiceover/showcase/part1.mp3", "voiceover/showcase/part2.mp3"]; tl = json.load(open(TL)); tmp = tempfile.mkdtemp(); parts = {}
 def rd(p): return wavfile.read(p)[1].astype(np.float64) / 32768
-for k in (1, 2):
-    p = f"{tmp}/{k}.wav"; subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f"voiceover/showcase/part{k}.mp3", "-ac", "1", "-ar", str(SR), p], check=True); x = rd(p)
+for k, src in enumerate(SRC, 1):
+    p = f"{tmp}/{k}.wav"; subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR), p], check=True); x = rd(p)
     a = np.abs(x); parts[k] = x * (0.12 / np.sqrt(np.mean(x[np.convolve(a, np.ones(2400)/2400, "same") > .01] ** 2)))   # equal speech level
 def res(x, v):
     if isinstance(v, str):

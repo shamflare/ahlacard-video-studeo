@@ -152,7 +152,7 @@ const Demo: React.FC<{co: Co; tag: 'a' | 'b'; from: number; n: number; to: numbe
   return (
     <>
       <Rays c={co.name === 'MTN' ? 'rgba(255,255,255,0.26)' : 'rgba(255,255,255,0.08)'} y={1100} />
-      <div style={{...top(150), display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34, direction: 'rtl', opacity: 1 - pr(t, ev.type - 0.7, 0.3)}}>
+      <div style={{...top(150), display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34, direction: 'rtl', opacity: 1 - pr(t, ev.type - 0.55, 0.3)}}>
         <div style={{transform: `scale(${sp(t, from + 0.4, 8, 12)})`}}><LogoTile co={co} size={210} /></div>
         <Line text={co.name} size={168} color={co.f} at={from + 0.45} />
       </div>
@@ -213,7 +213,7 @@ const End: React.FC = () => {
         <div style={{position: 'absolute', inset: 0, background: `linear-gradient(115deg, transparent ${sh - 11}%, rgba(255,255,255,0.9) ${sh}%, transparent ${sh + 11}%)`, WebkitMaskImage: `url(${staticFile('brand/logo.png')})`, WebkitMaskSize: '100% 100%'}} />
       </div>
       <div style={top(740)}><Line text="خطوط تركية وسورية" size={92} color="#fff" at={V.both} /></div>
-      <div style={top(880)}><Line text="في مكان واحد" size={92} color={C.sun} at={V.both + 0.4} /></div>
+      <div style={top(880)}><Line text="في مكان واحد" size={92} color={C.sun} at={V.one} /></div>
       <div style={{...top(1120), display: 'flex', justifyContent: 'center'}}><div style={{background: C.sun, color: C.ink, fontFamily: FONT, fontWeight: 900, fontSize: 96, padding: '22px 74px 34px', borderRadius: 999, transform: `scale(${url * (1 + Math.max(0, Math.sin((t - V.url - 0.7) * 5.2)) * 0.025)})`}}>ahlacard.com</div></div>
       <Host from={V.logo + 0.5} x={372} y={1370} size={330} acts={{waveUntil: 999, winkAt: tl.total - 1.4}} />
     </>

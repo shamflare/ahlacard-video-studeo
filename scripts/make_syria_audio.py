@@ -38,7 +38,8 @@ duck = np.ones(N); e = 1-.5*np.exp(-tt(.3)*12)
 for t in kicks: i = int(t*SR); j = min(N, i+len(e)); duck[i:j] = np.minimum(duck[i:j], e[:j-i])
 wet = hp(verb(P_*.5+D*.2+H*.12+PAD*.2, 1.8), 220)
 mix = K*.6+D*.95+H*.9+(hp(P_, 90)*1.75+B*.4+hp(PAD, 130)*.95)*duck[:, None]+wet*.8
-mix = np.tanh(mix*.9/np.percentile(np.abs(mix), 99.9)*1.1); mix[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
+mix = np.tanh(mix*.9/np.percentile(np.abs(mix), 99.9)*1.1); tv = np.arange(N)/SR; mix *= np.where((tv >= A['sy']-.05) & (tv < A['sy']+3.5), .52+.48*np.clip((tv-A['sy'])/3.5, 0, 1), 1.)[:, None]  # ease into the first demo
+mix[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
 wavfile.write(sys.argv[1], SR, (mix/np.abs(mix).max()*.89*32767).astype(np.int16))
 # ── sound design (all levels relative to a tap = 1)
 F = bus()
