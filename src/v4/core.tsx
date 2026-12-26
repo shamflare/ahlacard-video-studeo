@@ -86,7 +86,7 @@ export const Phone: React.FC<{cam: ReturnType<typeof camAt>; children: React.Rea
 };
 
 /* ── app screens ── */
-export const app = (n: string) => staticFile(`app/${n}.jpg`);
+export const app = (n: string) => staticFile(n.includes('/') ? `${n}.jpg` : `app/${n}.jpg`);
 export const Full: React.FC<{n: string; o?: number; x?: number}> = ({n, o = 1, x = 0}) => (o <= 0 ? null : <Img src={app(n)} style={{position: 'absolute', left: 0, top: 0, width: PW, height: PH, opacity: o, transform: `translateX(${x}px)`}} />);
 /** smooth scroll of a tall capture, with the app's fixed header and bottom bar on top */
 export const Scroll: React.FC<{tall: string; tallH: number; bar: string; y: number}> = ({tall, tallH, bar, y}) => (
